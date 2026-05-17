@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1 — Introduction to Information Systems</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f7f4ef;
+    --accent: #c84b31;
+    --accent2: #2d6a4f;
+    --muted: #6b6b80;
+    --card-bg: #ffffff;
+    --border: #e2ddd5;
+    --flip-front: #1a1a2e;
+    --flip-back: #c84b31;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: #fff;
+    padding: 64px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,75,49,.35) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .chapter-label {
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.1;
+    max-width: 640px;
+  }
+  .hero p {
+    margin-top: 16px;
+    font-size: 1rem;
+    color: rgba(255,255,255,.65);
+    max-width: 500px;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 99px;
+    padding: 6px 16px;
+    font-size: .78rem;
+    font-weight: 500;
+    color: rgba(255,255,255,.8);
+  }
+
+  /* ── NAV TABS ── */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    padding: 20px 48px 0;
+    background: var(--ink);
+    border-bottom: 1px solid var(--border);
+  }
+  .tab {
+    padding: 10px 22px;
+    border-radius: 8px 8px 0 0;
+    font-size: .85rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: rgba(255,255,255,.07);
+    color: rgba(255,255,255,.6);
+    border: none;
+    transition: all .2s;
+  }
+  .tab.active {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .tab:hover:not(.active) { background: rgba(255,255,255,.14); color: #fff; }
+
+  /* ── CONTENT AREAS ── */
+  .content { display: none; padding: 48px; max-width: 960px; margin: 0 auto; }
+  .content.active { display: block; }
+
+  /* ── NOTES ── */
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    color: var(--ink);
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  .note-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.04);
+  }
+  .note-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-size: .8rem;
+  }
+  .note-card p, .note-card li {
+    font-size: .95rem;
+    line-height: 1.75;
+    color: #3a3a4a;
+  }
+  .note-card ul { padding-left: 20px; }
+  .note-card li { margin-bottom: 4px; }
+  .highlight {
+    display: inline;
+    background: linear-gradient(120deg, rgba(200,75,49,.15) 0%, rgba(200,75,49,.08) 100%);
+    border-radius: 3px;
+    padding: 1px 4px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .key-term {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .key-term:last-child { border-bottom: none; }
+  .key-term .term {
+    font-weight: 700;
+    font-size: .9rem;
+    min-width: 160px;
+    color: var(--ink);
+  }
+  .key-term .def {
+    font-size: .9rem;
+    color: #444;
+    line-height: 1.6;
+  }
+
+  /* ── FLASHCARDS ── */
+  .fc-intro {
+    font-size: .95rem;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+  .fc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .fc-wrap { perspective: 900px; }
+  .fc {
+    position: relative;
+    height: 180px;
+    transform-style: preserve-3d;
+    transition: transform .55s cubic-bezier(.4,0,.2,1);
+    cursor: pointer;
+    border-radius: 14px;
+  }
+  .fc.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 22px 24px;
+  }
+  .fc-front {
+    background: var(--flip-front);
+    color: #fff;
+    border: none;
+  }
+  .fc-back {
+    background: var(--flip-back);
+    color: #fff;
+    transform: rotateY(180deg);
+  }
+  .fc-num {
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    opacity: .5;
+    margin-bottom: 10px;
+  }
+  .fc-front .fc-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+  .fc-back .fc-text {
+    font-size: .88rem;
+    line-height: 1.65;
+  }
+  .fc-hint {
+    margin-top: 12px;
+    font-size: .65rem;
+    opacity: .5;
+    text-align: right;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .hero { padding: 40px 24px 32px; }
+    .tabs { padding: 16px 24px 0; }
+    .content { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="chapter-label">Principles of Information Systems · 13th Edition</div>
+  <h1>An Introduction to Information Systems</h1>
+  <p>Chapter 1 — Study Notes &amp; Flashcards for exam preparation</p>
+  <div class="hero-meta">
+    <span class="badge">📖 Chapter 1</span>
+    <span class="badge">🗂 Study Notes</span>
+    <span class="badge">🃏 20 Flashcards</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('notes',this)">Study Notes</button>
+  <button class="tab" onclick="showTab('cards',this)">Flashcards</button>
+</div>
+
+<!-- ══════════ NOTES ══════════ -->
+<div id="notes" class="content active">
+
+  <div class="section-title">Data, Information &amp; Knowledge</div>
+  <div class="note-card">
+    <h3>Core Definitions</h3>
+    <div class="key-term">
+      <span class="term">Data</span>
+      <span class="def">Raw facts — numbers, text, images, audio, or video that alone have little meaning.</span>
+    </div>
+    <div class="key-term">
+      <span class="term">Information</span>
+      <span class="def">A collection of data organized so that it has value beyond the individual facts themselves.</span>
+    </div>
+    <div class="key-term">
+      <span class="term">Knowledge</span>
+      <span class="def">Awareness and understanding of a set of information and the ways it can be made useful to support a task.</span>
+    </div>
+    <div class="key-term">
+      <span class="term">Process</span>
+      <span class="def">A set of logically related tasks performed to achieve a defined outcome. Turning data into information is a process.</span>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h3>Types of Data</h3>
+    <ul>
+      <li><span class="highlight">Alphanumeric</span> — numbers, letters, and other characters</li>
+      <li><span class="highlight">Audio</span> — sounds, noises, or tones</li>
+      <li><span class="highlight">Image</span> — graphic images and pictures</li>
+      <li><span class="highlight">Video</span> — moving images or pictures</li>
+    </ul>
+  </div>
+
+  <div class="note-card">
+    <h3>Characteristics of Quality Information</h3>
+    <p>Poor or incomplete information leads to bad decisions that can cost thousands or even millions of dollars. Key quality traits:</p>
+    <ul style="margin-top:10px">
+      <li>Accuracy &amp; Completeness — critical for accounting &amp; asset management</li>
+      <li>Timeliness — information must be available when needed</li>
+      <li>Relevance — must match the decision at hand</li>
+      <li>Verifiability — can be checked and confirmed</li>
+    </ul>
+  </div>
+
+  <div class="section-title">What Is an Information System?</div>
+  <div class="note-card">
+    <h3>Definition &amp; Components</h3>
+    <p>An <span class="highlight">Information System (IS)</span> is a set of interrelated elements that collect (input), process, store, and disseminate data and information, plus a feedback mechanism to ensure goals are met.</p>
+    <p style="margin-top:12px">A <span class="highlight">Computer-Based Information System (CBIS)</span> consists of: <strong>Hardware · Software · Databases · Networks · People · Procedures</strong></p>
+  </div>
+
+  <div class="note-card">
+    <h3>Three Types of Information Systems</h3>
+    <div class="key-term">
+      <span class="term">Personal IS</span>
+      <span class="def">Improves productivity of individual users (e.g., personal productivity software, decision-support tools).</span>
+    </div>
+    <div class="key-term">
+      <span class="term">Group IS</span>
+      <span class="def">Improves communication and collaboration among workgroup members (e.g., email, project management software).</span>
+    </div>
+    <div class="key-term">
+      <span class="term">Enterprise IS</span>
+      <span class="def">Defines structured interactions among employees, customers, suppliers, and government agencies (e.g., ERP, TPS).</span>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h3>Organizational Complements for IS Success</h3>
+    <ul>
+      <li>Well-trained workers</li>
+      <li>System support infrastructure</li>
+      <li>Better teamwork practices</li>
+      <li>Redesigned business processes</li>
+      <li>New decision rights</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Technology Infrastructure</div>
+  <div class="note-card">
+    <h3>Hardware &amp; Software</h3>
+    <p><span class="highlight">Hardware</span>: physical computer equipment — input, processing, storage, and output devices. Trend: smaller, faster, mobile.</p>
+    <p style="margin-top:10px"><span class="highlight">System Software</span>: oversees basic operations (start-up, memory, file management).</p>
+    <p style="margin-top:6px"><span class="highlight">Application Software</span>: lets users accomplish specific tasks (editing, graphs, games).</p>
+    <p style="margin-top:10px"><span class="highlight">Consumerization of IT</span>: consumer technology practices influencing how business software is designed and delivered.</p>
+  </div>
+
+  <div class="note-card">
+    <h3>Databases &amp; Big Data</h3>
+    <div class="key-term">
+      <span class="term">Database</span>
+      <span class="def">Organized collection of related data files on customers, employees, inventory, sales, etc.</span>
+    </div>
+    <div class="key-term">
+      <span class="term">Data Warehouse</span>
+      <span class="def">Stores large amounts of historical data to support analysis and management decision-making.</span>
+    </div>
+    <div class="key-term">
+      <span class="term">ETL Process</span>
+      <span class="def">Extract, Transform, Load — moves raw data into the data warehouse in analysis-ready form.</span>
+    </div>
+    <div class="key-term">
+      <span class="term">Big Data</span>
+      <span class="def">Data collections so enormous that traditional management software and hardware cannot handle them.</span>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h3>Networks &amp; Cloud Computing</h3>
+    <ul>
+      <li><span class="highlight">Internet</span>: world's largest computer network</li>
+      <li><span class="highlight">Intranet</span>: internal web-based network for an organization</li>
+      <li><span class="highlight">Extranet</span>: allows selected outsiders to access a company's intranet</li>
+      <li><span class="highlight">Public Cloud</span>: service provider manages hardware/software/storage; users access via Internet</li>
+      <li><span class="highlight">IoT</span>: physical objects embedded with sensors and connectivity to exchange data</li>
+      <li><span class="highlight">IoE</span>: extends IoT to people-to-people and people-to-machine connections</li>
+    </ul>
+  </div>
+
+  <div class="section-title">Business Information Systems</div>
+  <div class="note-card">
+    <h3>Enterprise Systems</h3>
+    <div class="key-term">
+      <span class="term">TPS</span>
+      <span class="def">Transaction Processing System — records and performs completed business transactions.</span>
+    </div>
+    <div class="key-term">
+      <span class="term">MIS</span>
+      <span class="def">Management Information System — provides routine reports to managers; focuses on operational efficiency.</span>
+    </div>
+    <div class="key-term">
+      <span class="term">ERP</span>
+      <span class="def">Enterprise Resource Planning — integrated suite managing all vital business operations across a global organization.</span>
+    </div>
+    <div class="key-term">
+      <span class="term">E-Commerce</span>
+      <span class="def">Exchange of money for goods/services over electronic networks (B2B, B2C, C2C, G2C).</span>
+    </div>
+  </div>
+
+  <div class="note-card">
+    <h3>Business Intelligence &amp; Analytics</h3>
+    <p><span class="highlight">Business Intelligence (BI)</span>: wide range of apps, practices, and technologies for extracting, transforming, and presenting data to support better decisions.</p>
+    <p style="margin-top:10px"><span class="highlight">Business Analytics</span>: extensive use of data and quantitative analysis for fact-based decision-making.</p>
+    <p style="margin-top:10px"><span class="highlight">Knowledge Management System (KMS)</span>: stores/retrieves knowledge, improves collaboration, captures and uses organizational knowledge.</p>
+  </div>
+
+  <div class="section-title">Security, Ethics &amp; Society</div>
+  <div class="note-card">
+    <h3>Cybercrime &amp; Security</h3>
+    <ul>
+      <li><span class="highlight">Cybercriminals</span>: motivated by monetary gain; hack systems to steal</li>
+      <li><span class="highlight">Cyberterrorism</span>: using IT to disable national infrastructure for political/ideological goals</li>
+      <li>Common threats: malware infection, loss of mobile devices, corporate espionage, distributed denial-of-service (DDoS)</li>
+    </ul>
+  </div>
+  <div class="note-card">
+    <h3>Legal &amp; Social Issues</h3>
+    <div class="key-term">
+      <span class="term">Ethics</span>
+      <span class="def">A set of beliefs about right and wrong behavior conforming to generally accepted social norms.</span>
+    </div>
+    <div class="key-term">
+      <span class="term">Internet Censorship</span>
+      <span class="def">Control or suppression of publishing or accessing information on the Internet.</span>
+    </div>
+    <div class="key-term">
+      <span class="term">Digital Divide</span>
+      <span class="def">The gap between those who do and don't have access to modern information and communications technology.</span>
+    </div>
+    <div class="key-term">
+      <span class="term">Net Neutrality</span>
+      <span class="def">Principle that ISPs must treat all Internet traffic equally.</span>
+    </div>
+  </div>
+
+</div><!-- /notes -->
+
+<!-- ══════════ FLASHCARDS ══════════ -->
+<div id="cards" class="content">
+  <p class="fc-intro">Click any card to reveal the answer. Click again to flip back.</p>
+  <div class="fc-grid" id="fcGrid"></div>
+</div>
+
+<script>
+const flashcards = [
+  { q:"What is the difference between data and information?", a:"Data = raw facts (unprocessed). Information = data organized and given meaning so it has value beyond the individual facts." },
+  { q:"Define 'knowledge' in the context of information systems.", a:"Awareness and understanding of information and the ways it can be made useful to support a specific task or decision." },
+  { q:"What are the four types of data?", a:"Alphanumeric (numbers/letters), Audio (sounds/tones), Image (graphics/pictures), Video (moving images)." },
+  { q:"What is a Computer-Based Information System (CBIS)?", a:"A single set of hardware, software, databases, networks, people, and procedures configured to collect, process, store, and produce information." },
+  { q:"Name the three fundamental types of information systems.", a:"Personal IS (individual productivity), Group IS (collaboration), Enterprise IS (structured organizational interactions)." },
+  { q:"What five organizational complements are needed for IS success?", a:"Well-trained workers, system support, better teamwork, redesigned processes, and new decision rights." },
+  { q:"What is the difference between system software and application software?", a:"System software manages basic computer operations (start-up, memory, files). Application software lets users accomplish specific tasks (editing documents, playing games)." },
+  { q:"What is 'Consumerization of IT'?", a:"The trend of consumer technology practices (e.g., smartphones, apps) influencing how business software is designed and delivered." },
+  { q:"What is a Data Warehouse?", a:"A database that stores large amounts of historical data in a form that readily supports analysis and management decision-making." },
+  { q:"What does ETL stand for and what does it do?", a:"Extract, Transform, Load. Raw data is extracted from various sources, transformed into an analysis-ready format, then loaded into the data warehouse." },
+  { q:"What is 'Big Data'?", a:"Data collections so enormous that traditional data management software, hardware, and analysis processes are incapable of dealing with them." },
+  { q:"What is the difference between an Intranet and an Extranet?", a:"Intranet: internal web network for organization members. Extranet: allows selected outside parties (suppliers, customers) to access authorized parts of the company's intranet." },
+  { q:"Define the Internet of Things (IoT).", a:"A network of physical objects embedded with sensors, processors, and connectivity to exchange data with manufacturers, operators, and other connected devices." },
+  { q:"What is a Transaction Processing System (TPS)?", a:"An organized collection of people, procedures, software, databases, and devices used to perform and record completed business transactions." },
+  { q:"How does an MIS differ from a TPS?", a:"TPS records individual transactions; MIS uses TPS data to generate routine management reports focused on operational efficiency for decision-makers." },
+  { q:"What is Enterprise Resource Planning (ERP)?", a:"A set of integrated programs that manages vital business operations — supply chain, HR, accounting, CRM — for an entire multisite global organization." },
+  { q:"What is Business Intelligence (BI)?", a:"A wide range of applications, practices, and technologies for extracting, transforming, integrating, analyzing, and presenting data to support improved decision-making." },
+  { q:"Define cybercrime vs. cyberterrorism.", a:"Cybercriminals hack systems for monetary gain. Cyberterrorism uses IT to disable national infrastructure for political, religious, or ideological goals." },
+  { q:"What is the 'digital divide'?", a:"The gap between those who have access to modern information and communications technology and those who do not." },
+  { q:"What is net neutrality?", a:"The principle that Internet service providers (ISPs) must treat all Internet traffic running over their networks the same, without favoritism." },
+];
+
+const grid = document.getElementById('fcGrid');
+flashcards.forEach((fc, i) => {
+  const wrap = document.createElement('div');
+  wrap.className = 'fc-wrap';
+  wrap.innerHTML = `
+    <div class="fc" id="fc${i}">
+      <div class="fc-face fc-front">
+        <div class="fc-num">Q ${String(i+1).padStart(2,'0')}</div>
+        <div class="fc-text">${fc.q}</div>
+        <div class="fc-hint">Tap to reveal →</div>
+      </div>
+      <div class="fc-face fc-back">
+        <div class="fc-num">Answer ${String(i+1).padStart(2,'0')}</div>
+        <div class="fc-text">${fc.a}</div>
+        <div class="fc-hint">Tap to flip back</div>
+      </div>
+    </div>`;
+  wrap.querySelector('.fc').addEventListener('click', function(){ this.classList.toggle('flipped'); });
+  grid.appendChild(wrap);
+});
+
+function showTab(id, btn) {
+  document.querySelectorAll('.content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
